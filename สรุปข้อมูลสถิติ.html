@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G4 Admin Control - สั่งสรุปผล On-Demand</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #0f172a;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .admin-card {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 450px;
+            border: 1px solid #334155;
+        }
+        h2 { margin-bottom: 10px; color: #38bdf8; }
+        p { color: #94a3b8; font-size: 14px; margin-bottom: 30px; }
+        .btn-trigger {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+        }
+        .btn-trigger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-card">
+        <h2>aibootcamp_G4 Gen 3 📊</h2>
+        <p>ระบบสั่งสรุปผลการประเมินแบบ On-Demand<br>(ดึงข้อมูลล่าสุดใน Sheets ➔ วิเคราะห์ด้วย AI ➔ ส่งรายงานเข้า Drive)</p>
+        
+        <button class="btn-trigger" onclick="generateSummary()">🚀 กดสั่งสรุปผลและสร้าง Dashboard ทันที</button>
+    </div>
+
+    <script>
+        async function generateSummary() {
+            Swal.fire({
+                title: 'กำลังประมวลผลด้วย AI...',
+                text: 'กำลังอ่านข้อมูลสถิติ ดึงคำติชม และอัปโหลดไฟล์รายงานลง Google Drive',
+                allowOutsideClick: false,
+                didOpen: () => { Swal.showLoading() }
+            });
+
+            try {
+                // ใส่ Webhook URL ของ Workflow 2 ตรงนี้
+                const response = await fetch('https://lab.aiagent.sbac.ac.th/webhook/trigger-summary-g4', {
+                    method: 'POST'
+                });
+
+                if (response.ok) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'สร้างรายงานสรุปสำเร็จ! 🎉',
+                        text: 'ไฟล์ Dashboard HTML ถูกบันทึกลงใน Google Drive เรียบร้อยแล้ว',
+                        confirmButtonColor: '#2563eb'
+                    });
+                } else {
+                    throw new Error();
+                }
+            } catch (err) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'เกิดข้อผิดพลาด',
+                    text: 'ไม่สามารถประมวลผลได้ ตรวจสอบว่ามีข้อมูลใน Google Sheets หรือยัง',
+                    confirmButtonColor: '#2563eb'
+                });
+            }
+        }
+    </script>
+</body>
+</html>
